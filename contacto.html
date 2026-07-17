@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto - Granja Media Luna</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo-container">
+        <img src="img/logo.png" alt="Logo Granja Media Luna" class="logo" />
+        <h1>Granja Media Luna</h1>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="index.php">Inicio</a></li>
+        <li><a href="productos.php">Productos</a></li>
+        <li><a href="clientes.php">Clientes</a></li>
+        <li><a href="facturacion.php">Facturación</a></li>
+        <li><a href="contacto.html" class="active">Contacto</a></li>
+        <li><a href="login.php">Iniciar Sesión</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="form-container">
+      <h2 class="section-title">Escríbenos</h2>
+      <form id="contactoForm">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono (opcional)</label>
+          <input type="tel" id="telefono" name="telefono" />
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn">Enviar Mensaje</button>
+        <p id="mensaje-respuesta" style="margin-top: 1rem; text-align: center;"></p>
+      </form>
+    </section>
+
+    <section class="container" style="margin-top: 2rem;">
+      <h2 class="section-title">¿Dónde estamos?</h2>
+      
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <p><strong>📍 Dirección:</strong> Carretera Central, Km 45, Valle del Cauca</p>
+        <p><strong>✉️ Correo:</strong> contacto@granjamaluna.com</p>
+        <p><strong>📱 WhatsApp:</strong> <a href="https://wa.me/573001234567" target="_blank" style="color: #25D366; text-decoration: none;">+57 300 123 4567</a></p>
+      </div>
+
+      <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.574808025124!2d-76.5221372251221!3d3.447747453880272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a8c9d59d3d45%3A0x8b5c8a8c9d3d4567!2sGranja%20Media%20Luna!5e0!3m2!1ses!2sco!4v1715000000000!5m2!1ses!2sco" 
+          width="100%" 
+          height="350" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy"
+          title="Ubicación de Granja Media Luna">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Granja Media Luna. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contactoForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !email || !mensaje) {
+        alert("Por favor, complete todos los campos obligatorios.");
+        return;
+      }
+
+      document.getElementById('mensaje-respuesta').innerHTML = 
+        "<span style='color: green;'>✅ Mensaje enviado con éxito. Gracias por contactarnos.</span>";
+      
+      this.reset();
+      
+    });
+  </script>
+</body>
+</html>
